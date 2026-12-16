@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft
 *///?}
 
 object OneClientWindowTitle {
-    private const val BRAND = "OneClient"
+    private const val BRAND = "Krylo Client"
     private const val BRAND_PROPERTY = "minecraft.launcher.brand"
     private const val VERSION_PROPERTY = "minecraft.launcher.version"
 
@@ -47,7 +47,8 @@ object OneClientWindowTitle {
     }
 
     private fun launcherVersion(): String? {
-        if (!System.getProperty(BRAND_PROPERTY)?.trim().equals(BRAND, ignoreCase = true)) return null
+        val prop = System.getProperty(BRAND_PROPERTY)?.trim()
+        if (!prop.equals("OneClient", ignoreCase = true) && !prop.equals(BRAND, ignoreCase = true)) return null
         return System.getProperty(VERSION_PROPERTY)?.trim()?.takeIf { it.isNotEmpty() && !it.startsWith("$") }
     }
 }
