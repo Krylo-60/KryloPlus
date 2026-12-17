@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.resources.Identifier
 import org.polyfrost.polyplus.client.cosmetics.CosmeticCatalog
 import org.polyfrost.polyplus.client.nameplate.NameplateBadges
+import org.polyfrost.polyplus.client.utils.ClientPlatform
 import java.util.UUID
 
 //? if >= 26.1 {
@@ -40,6 +41,10 @@ object PolyPlusBadge {
     private val DEBUG_FORCE = java.lang.Boolean.getBoolean("polyplus.badge.debug")
 
     @JvmStatic
+    fun isKryloUser(uuid: UUID): Boolean =
+        CosmeticCatalog.accountId(uuid) == ClientPlatform.localPlayerUuid()
+
+    @JvmStatic
     fun shouldBadge(uuid: UUID): Boolean =
         PolyPlusConfig.showPolyPlusIndicator && (DEBUG_FORCE || CosmeticCatalog.isPolyPlusUser(uuid))
 
@@ -47,6 +52,7 @@ object PolyPlusBadge {
     private val FONT: Identifier = Identifier.fromNamespaceAndPath("polyplus", "badge")
 
     private const val GLYPH = "\uE000\uE001"
+    private const val ONECLIENT_GLYPH = "\uE002\uE001"
 
     private val BADGE_STYLE: Style =
         //? if >= 1.21.10 {
@@ -57,6 +63,9 @@ object PolyPlusBadge {
 
     @JvmField
     val badgeGlyph: Component = Component.literal(GLYPH).setStyle(BADGE_STYLE.withColor(0xFFFFFF))
+
+    @JvmField
+    val oneClientBadgeGlyph: Component = Component.literal(ONECLIENT_GLYPH).setStyle(BADGE_STYLE.withColor(0xFFFFFF))
 
     @JvmField
     val badgeIcon: Component = Component.literal(GLYPH.substring(0, 1)).setStyle(BADGE_STYLE)
@@ -77,8 +86,9 @@ object PolyPlusBadge {
     fun decorate(name: Component, uuid: UUID): Component {
         if (!shouldBadge(uuid)) return name
 
+        val glyph = if (isKryloUser(uuid)) badgeGlyph else oneClientBadgeGlyph
         return when (NameplateBadges.placement(uuid)) {
-            NameplateBadges.NONE -> Component.empty().append(badgeGlyph).append(name)
+            NameplateBadges.NONE -> Component.empty().append(glyph).append(name)
             NameplateBadges.PLACED -> name
             else -> Component.empty().append(badgeGap).append(name)
         }

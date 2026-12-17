@@ -10,6 +10,15 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "polyplus:oneclient_badge_font.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\uE002"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "": 2
