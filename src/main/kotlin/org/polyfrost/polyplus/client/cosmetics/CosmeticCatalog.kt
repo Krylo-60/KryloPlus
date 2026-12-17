@@ -218,7 +218,7 @@ object CosmeticCatalog {
 
     fun isPolyPlusUser(uuid: UUID): Boolean {
         val id = accountId(uuid)
-        return id in polyPlusUsers || (id == ClientPlatform.localPlayerUuid() && PolyConnection.isConnected)
+        return id in polyPlusUsers || id == ClientPlatform.localPlayerUuid()
     }
 
     fun setPolyPlusUser(uuid: UUID, online: Boolean) {
