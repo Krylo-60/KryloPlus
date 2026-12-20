@@ -44,17 +44,19 @@ object KryloRpcBridge {
     private fun resolveStatus(): String {
         val mc = Minecraft.getInstance()
         //? if > 1.8.9 {
-        if (mc.hasSingleplayerServer()) return "Playing Singleplayer"
+        if (mc.hasSingleplayerServer()) return "Playing Singleplayer|"
         val data = mc.currentServer ?: return ""
-        if (data.isRealm) return "Playing Minecraft Realms"
-        val label = data.name.trim().ifEmpty { data.ip.trim() }
-        return if (label.isNotEmpty()) "Playing $label" else ""
+        if (data.isRealm) return "Playing Minecraft Realms|"
+        val ip = data.ip.trim()
+        val label = data.name.trim().ifEmpty { ip }
+        return if (label.isNotEmpty()) "Playing $label|$ip" else ""
         //?} else {
-        /*if (mc.isIntegratedServerRunning) return "Playing Singleplayer"
-        if (mc.isConnectedToRealms) return "Playing Minecraft Realms"
+        /*if (mc.isIntegratedServerRunning) return "Playing Singleplayer|"
+        if (mc.isConnectedToRealms) return "Playing Minecraft Realms|"
         val data = mc.currentServerEntry ?: return ""
-        val label = data.serverName?.trim()?.takeIf { it.isNotEmpty() } ?: data.ip?.trim().orEmpty()
-        return if (label.isNotEmpty()) "Playing $label" else ""
+        val ip = data.ip?.trim().orEmpty()
+        val label = data.serverName?.trim()?.takeIf { it.isNotEmpty() } ?: ip
+        return if (label.isNotEmpty()) "Playing $label|$ip" else ""
         *///?}
     }
 
