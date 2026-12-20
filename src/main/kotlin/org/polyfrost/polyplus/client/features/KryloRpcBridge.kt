@@ -1,8 +1,8 @@
 package org.polyfrost.polyplus.client.features
 
-import dev.deftu.omnicore.api.client.events.TickEvent
 import net.minecraft.client.Minecraft
 import org.polyfrost.oneconfig.api.event.v1.eventHandler
+import org.polyfrost.oneconfig.api.event.v1.events.TickEvent
 import java.io.File
 
 object KryloRpcBridge {
