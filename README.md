@@ -1,9 +1,6 @@
-# PolyPlus
+# KryloPlus
 
-[![Modrinth downloads](https://img.shields.io/modrinth/dt/Iw9mZi4a?style=flat&logo=modrinth&label=Modrinth&color=1bd96a)](https://modrinth.com/mod/polyplus)
-[![CurseForge downloads](https://img.shields.io/curseforge/dt/1740831?style=flat&logo=curseforge&label=CurseForge&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/polyplus)
-
-PolyPlus is the companion mod for OneClient. It adds OneClient's online features to the game.
+Custom-branded companion mod for **Krylo Client**, forked from [Polyfrost/PolyPlus](https://github.com/Polyfrost/PolyPlus) (GPL-3.0).
 
 ### Host a world
 
@@ -86,3 +83,7 @@ PolyPlus needs [OneConfig](https://modrinth.com/mod/oneconfig), the Compose Mult
 
 - Report bugs and ask questions on the [Polyfrost Discord](https://polyfrost.org/discord).
 - Check [Polyfrost Status](https://status.polyfrost.org/) if a Polyfrost service is down.
+
+## License & Branding Notice
+- **Source Code:** Licensed under **GPL-3.0-only** ([LICENSE.md](LICENSE.md)), matching upstream [Polyfrost/PolyPlus](https://github.com/Polyfrost/PolyPlus). You are free to fork, modify, and build your own client from the code under GPL-3.0.
+- **Logos & Brand Assets:** All **Krylo Client** / **KryloPlus** / **Krims Code** branding—including the hexagonal **K** logo, startup splash, and custom artwork—are **not** licensed for reuse and may not be used in other projects without permission. If you fork this repository, please replace the logos and branding with your own.
