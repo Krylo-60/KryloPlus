@@ -493,7 +493,7 @@ private fun BoxScope.Footer(screen: Screen) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         LobbyIcon("footer-logo", size = 14.dp)
-        FooterBrandText("${platformLabel()}   PolyPlus ${PolyPlusConstants.VERSION}", 11.sp, SocialTextPrimary)
+        FooterBrandText("${platformLabel()}   KryloPlus ${PolyPlusConstants.VERSION}", 11.sp, SocialTextPrimary)
         Spacer(Modifier.weight(1f))
         CopyrightText(screen, 11.sp, SocialTextSecondary, maxLines = 1)
     }
