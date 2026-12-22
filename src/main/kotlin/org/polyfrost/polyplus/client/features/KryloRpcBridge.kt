@@ -55,7 +55,7 @@ object KryloRpcBridge {
         if (mc.isConnectedToRealms) return "Playing Minecraft Realms|"
         val data = mc.currentServerEntry ?: return ""
         val ip = data.ip?.trim().orEmpty()
-        val label = data.serverName?.trim()?.takeIf { it.isNotEmpty() } ?: ip
+        val label = data.name?.trim()?.takeIf { it.isNotEmpty() } ?: ip
         return if (label.isNotEmpty()) "Playing $label|$ip" else ""
         *///?}
     }
