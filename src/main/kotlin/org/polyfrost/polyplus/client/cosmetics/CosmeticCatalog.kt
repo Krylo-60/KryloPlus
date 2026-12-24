@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.polyplus.client.PolyPlusClient
 import org.polyfrost.polyplus.client.PolyPlusConfig
+import org.polyfrost.polyplus.client.features.KryloBadgeRegistry
 import org.polyfrost.polyplus.client.cosmetics.colors.ColourSaves
 import org.polyfrost.polyplus.client.cosmetics.sets.BonusPreview
 import org.polyfrost.polyplus.client.network.http.bodyOrThrow
@@ -218,7 +219,7 @@ object CosmeticCatalog {
 
     fun isPolyPlusUser(uuid: UUID): Boolean {
         val id = accountId(uuid)
-        return id in polyPlusUsers || id == ClientPlatform.localPlayerUuid()
+        return id in polyPlusUsers || KryloBadgeRegistry.isKryloUser(id)
     }
 
     fun setPolyPlusUser(uuid: UUID, online: Boolean) {

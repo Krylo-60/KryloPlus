@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile
 import net.minecraft.client.Minecraft
 import net.minecraft.resources.Identifier
 import org.polyfrost.polyplus.client.cosmetics.CosmeticCatalog
+import org.polyfrost.polyplus.client.features.KryloBadgeRegistry
 import org.polyfrost.polyplus.client.nameplate.NameplateBadges
 import org.polyfrost.polyplus.client.utils.ClientPlatform
 import java.util.UUID
@@ -42,7 +43,7 @@ object PolyPlusBadge {
 
     @JvmStatic
     fun isKryloUser(uuid: UUID): Boolean =
-        CosmeticCatalog.accountId(uuid) == ClientPlatform.localPlayerUuid()
+        KryloBadgeRegistry.isKryloUser(CosmeticCatalog.accountId(uuid))
 
     @JvmStatic
     fun shouldBadge(uuid: UUID): Boolean =
@@ -121,6 +122,13 @@ object PolyPlusBadge {
         return CosmeticCatalog.isPolyPlusUser(proxied)
     }
 
+    @JvmStatic
+    fun isKryloTab(info: PlayerInfo): Boolean {
+        if (isKryloUser(tabUuid(info.profile))) return true
+        val proxied = resolveProxiedTabUuid(info) ?: return false
+        return isKryloUser(proxied)
+    }
+
     fun clearTabCache() {
         proxiedTabUuids.clear()
     }
@@ -157,6 +165,7 @@ object PolyPlusBadge {
     }
 
     private val BADGE_TEXTURE: Identifier = Identifier.fromNamespaceAndPath("polyplus", "textures/badge.png")
+    private val ONECLIENT_BADGE_TEXTURE: Identifier = Identifier.fromNamespaceAndPath("polyplus", "textures/oneclient_badge.png")
 
     private const val TEX_W = 48
     private const val TEX_H = 45
@@ -182,20 +191,22 @@ object PolyPlusBadge {
         *///?}
 
     @JvmStatic
+    @JvmOverloads
     //? if >= 26.1 {
-    fun blitTab(graphics: GuiGraphicsExtractor, x: Int, y: Int) {
+    fun blitTab(graphics: GuiGraphicsExtractor, x: Int, y: Int, krylo: Boolean = true) {
     //?} elif > 1.8.9 {
-    /*fun blitTab(graphics: GuiGraphics, x: Int, y: Int) {
+    /*fun blitTab(graphics: GuiGraphics, x: Int, y: Int, krylo: Boolean = true) {
     *///?} else {
-    /*fun blitTab(x: Int, y: Int) {
+    /*fun blitTab(x: Int, y: Int, krylo: Boolean = true) {
     *///?}
+        val tex = if (krylo) BADGE_TEXTURE else ONECLIENT_BADGE_TEXTURE
         val bx = x + PAD_LEFT
         val by = y + BADGE_Y_OFFSET
         //? if >= 1.21.8 {
         graphics.blit(
             //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
             RenderPipelines.GUI_TEXTURED,
-            BADGE_TEXTURE,
+            tex,
             bx, by,
             0f, 0f,
             BADGE_W, BADGE_H,
@@ -204,7 +215,7 @@ object PolyPlusBadge {
         )
         //?} elif > 1.8.9 {
         /*graphics.blit(
-            BADGE_TEXTURE,
+            tex,
             bx, by,
             BADGE_W, BADGE_H,
             0f, 0f,

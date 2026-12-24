@@ -37,6 +37,7 @@ import org.polyfrost.polyplus.client.features.PylonRawInput
 import org.polyfrost.polyplus.client.features.DefaultSettings
 import org.polyfrost.polyplus.client.features.GenericModNames
 import org.polyfrost.polyplus.client.features.AfkProfiler
+import org.polyfrost.polyplus.client.features.KryloBadgeRegistry
 import org.polyfrost.polyplus.client.features.KryloRpcBridge
 import org.polyfrost.polyplus.client.features.JvmAdvisor
 import org.polyfrost.polyplus.client.features.PerfTelemetry
@@ -216,6 +217,7 @@ object PolyPlusClient {
         step("performance telemetry") { PerfTelemetry.initialize() }
         step("afk profiler") { AfkProfiler.initialize() }
         step("krylo rpc") { KryloRpcBridge.initialize() }
+        step("krylo badges") { KryloBadgeRegistry.initialize() }
         step("startup time notice") { StartupTimeNotice.register() }
         step("modpack diff") { ModpackDiff.logAsync() }
         step("bad mods") { BadMods.checkAsync() }

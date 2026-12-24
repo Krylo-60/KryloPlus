@@ -12,25 +12,34 @@ object NameplateBadgeArt {
 
     private const val ART_ID = -1
     private const val OUTLINE_ID = -2
+    private const val OC_ART_ID = -3
+    private const val OC_OUTLINE_ID = -4
     private const val TEXELS_PER_PIXEL = 4
     private const val OUTLINE_FRAME = OUTLINE_SIZE * TEXELS_PER_PIXEL
 
     private val ART: Identifier = Identifier.fromNamespaceAndPath("polyplus", "textures/nameplate/badge.png")
     private val OUTLINE: Identifier = Identifier.fromNamespaceAndPath("polyplus", "textures/nameplate/badge_outline.png")
+    private val OC_ART: Identifier = Identifier.fromNamespaceAndPath("polyplus", "textures/nameplate/oneclient_badge.png")
+    private val OC_OUTLINE: Identifier = Identifier.fromNamespaceAndPath("polyplus", "textures/nameplate/oneclient_badge_outline.png")
 
     private var artTexels: Texels? = null
     private var outlineTexels: Texels? = null
+    private var ocArtTexels: Texels? = null
+    private var ocOutlineTexels: Texels? = null
     private var failed = false
 
     private class Texels(val width: Int, val height: Int, val argb: IntArray)
 
-    fun art(): IntArray? = NameplateAtlas.region(ART_ID)
+    fun art(krylo: Boolean = true): IntArray? =
+        if (krylo) NameplateAtlas.region(ART_ID) else (NameplateAtlas.region(OC_ART_ID) ?: NameplateAtlas.region(ART_ID))
 
-    fun outline(): IntArray? = NameplateAtlas.region(OUTLINE_ID)
+    fun outline(krylo: Boolean = true): IntArray? =
+        if (krylo) NameplateAtlas.region(OUTLINE_ID) else (NameplateAtlas.region(OC_OUTLINE_ID) ?: NameplateAtlas.region(OUTLINE_ID))
 
     fun ensure() {
         if (failed) return
-        if (NameplateAtlas.region(ART_ID) != null && NameplateAtlas.region(OUTLINE_ID) != null) return
+        if (NameplateAtlas.region(ART_ID) != null && NameplateAtlas.region(OUTLINE_ID) != null &&
+            NameplateAtlas.region(OC_ART_ID) != null && NameplateAtlas.region(OC_OUTLINE_ID) != null) return
         val art = artTexels ?: load(ART, 0)?.also { artTexels = it }
         val outline = outlineTexels ?: load(OUTLINE, OUTLINE_FRAME)?.also { outlineTexels = it }
         if (art == null || outline == null) {
@@ -40,11 +49,17 @@ object NameplateBadgeArt {
         }
         if (NameplateAtlas.region(ART_ID) == null) NameplateAtlas.put(ART_ID, art.width, art.height, art.argb)
         if (NameplateAtlas.region(OUTLINE_ID) == null) NameplateAtlas.put(OUTLINE_ID, outline.width, outline.height, outline.argb)
+        val ocArt = ocArtTexels ?: load(OC_ART, 0)?.also { ocArtTexels = it }
+        val ocOutline = ocOutlineTexels ?: load(OC_OUTLINE, OUTLINE_FRAME)?.also { ocOutlineTexels = it }
+        if (ocArt != null && NameplateAtlas.region(OC_ART_ID) == null) NameplateAtlas.put(OC_ART_ID, ocArt.width, ocArt.height, ocArt.argb)
+        if (ocOutline != null && NameplateAtlas.region(OC_OUTLINE_ID) == null) NameplateAtlas.put(OC_OUTLINE_ID, ocOutline.width, ocOutline.height, ocOutline.argb)
     }
 
     fun reload() {
         artTexels = null
         outlineTexels = null
+        ocArtTexels = null
+        ocOutlineTexels = null
         failed = false
     }
 

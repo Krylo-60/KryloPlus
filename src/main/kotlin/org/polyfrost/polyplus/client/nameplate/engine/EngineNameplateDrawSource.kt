@@ -94,6 +94,7 @@ object EngineNameplateDrawSource : NameplateDrawSource, NameplateBundleListener 
         var distanceSq = 0.0
         var detail = Nameplates.DETAIL_FULL
         var badgeShown = false
+        var isKrylo = false
         var badgeGapX = NameplateDrawTag.NO_GAP
         val row = IntArray(Nameplates.TAG_INTS)
         val glyphs = FloatArray(Nameplates.GLYPH_FLOATS * NameplateDrawTag.MAX_GLYPHS)
@@ -321,6 +322,7 @@ object EngineNameplateDrawSource : NameplateDrawSource, NameplateBundleListener 
         slot.wearer = tag.wearer
         slot.cosmeticId = equip.cosmeticId
         slot.badgeShown = tag.badgeShown
+        slot.isKrylo = tag.badgeShown && org.polyfrost.polyplus.client.PolyPlusBadge.isKryloUser(tag.wearer)
         if (slot.bundle !== bundle || slot.variant != variant || slot.flags != flags) {
             slot.headKnown = false
             if (slot.bundle !== bundle) slot.sectionFrame = Int.MIN_VALUE
@@ -708,9 +710,9 @@ object EngineNameplateDrawSource : NameplateDrawSource, NameplateBundleListener 
         val tint = out[badgeAt + Nameplates.BADGE_TINT]
         val decoration = out[badgeAt + Nameplates.BADGE_DECORATION]
         val alpha = opacity.coerceAtMost(CHANNEL_MAX) shl 24
-        val art = NameplateBadgeArt.art() ?: return
+        val art = NameplateBadgeArt.art(slot.isKrylo) ?: return
         when (decoration ushr Nameplates.DECORATION_KIND_SHIFT) {
-            Nameplates.DECORATION_OUTLINE -> NameplateBadgeArt.outline()?.let {
+            Nameplates.DECORATION_OUTLINE -> NameplateBadgeArt.outline(slot.isKrylo)?.let {
                 image(list, x - NameplateBadgeArt.OUTLINE_INSET, y - NameplateBadgeArt.OUTLINE_INSET, NameplateBadgeArt.OUTLINE_SIZE, alpha or (decoration and RGB), BADGE_DECORATION_LAYER, it)
             }
             Nameplates.DECORATION_SHADOW ->

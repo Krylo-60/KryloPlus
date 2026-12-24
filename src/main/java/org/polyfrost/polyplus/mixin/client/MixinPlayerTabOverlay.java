@@ -58,7 +58,7 @@ public class MixinPlayerTabOverlay {
         @Local PlayerInfo info
     ) {
         int offset = polyplus$badgeOffset(info);
-        if (offset != 0) PolyPlusBadge.blitTab(graphics, x, y);
+        if (offset != 0) PolyPlusBadge.blitTab(graphics, x, y, PolyPlusBadge.isKryloTab(info));
         original.call(graphics, font, name, x + offset, y, color);
     }
     //?} elif >= 1.21.8 {
@@ -73,7 +73,7 @@ public class MixinPlayerTabOverlay {
         @Local PlayerInfo info
     ) {
         int offset = polyplus$badgeOffset(info);
-        if (offset != 0) PolyPlusBadge.blitTab(graphics, x, y);
+        if (offset != 0) PolyPlusBadge.blitTab(graphics, x, y, PolyPlusBadge.isKryloTab(info));
         original.call(graphics, font, name, x + offset, y, color);
     }
     *///?} else {
@@ -88,7 +88,7 @@ public class MixinPlayerTabOverlay {
         @Local PlayerInfo info
     ) {
         int offset = polyplus$badgeOffset(info);
-        if (offset != 0) PolyPlusBadge.blitTab(graphics, x, y);
+        if (offset != 0) PolyPlusBadge.blitTab(graphics, x, y, PolyPlusBadge.isKryloTab(info));
         return original.call(graphics, font, name, x + offset, y, color);
     }
     *///?}
