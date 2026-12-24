@@ -13,7 +13,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 object KryloBadgeRegistry {
-    private const val BASE_URL = "https://krylo-badges.71krishivpb.workers.dev"
+    private const val BASE_URL = "https://kryloclient.krims-code.net"
     private val kryloUsers = ConcurrentHashMap.newKeySet<UUID>()
     private val scheduler = Executors.newSingleThreadScheduledExecutor { r ->
         Thread(r, "KryloBadgeRegistry").apply { isDaemon = true }

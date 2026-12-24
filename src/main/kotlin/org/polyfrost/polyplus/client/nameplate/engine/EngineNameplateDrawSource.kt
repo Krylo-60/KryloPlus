@@ -11,6 +11,7 @@ import org.polyfrost.oneconfig.api.event.v1.events.ResourceFinishedLoading
 import org.polyfrost.plusrenderer.NameplateAsset
 import org.polyfrost.plusrenderer.Nameplates
 import org.polyfrost.polyplus.client.CosmeticMotion
+import org.polyfrost.polyplus.client.PolyPlusBadge
 import org.polyfrost.polyplus.client.PolyPlusCosmeticsConfig
 import org.polyfrost.polyplus.client.PolyPlusSentry
 import org.polyfrost.polyplus.client.cosmetics.colors.CosmeticColors
@@ -322,7 +323,7 @@ object EngineNameplateDrawSource : NameplateDrawSource, NameplateBundleListener 
         slot.wearer = tag.wearer
         slot.cosmeticId = equip.cosmeticId
         slot.badgeShown = tag.badgeShown
-        slot.isKrylo = tag.badgeShown && org.polyfrost.polyplus.client.PolyPlusBadge.isKryloUser(tag.wearer)
+        slot.isKrylo = tag.badgeShown && PolyPlusBadge.isKryloUser(tag.wearer)
         if (slot.bundle !== bundle || slot.variant != variant || slot.flags != flags) {
             slot.headKnown = false
             if (slot.bundle !== bundle) slot.sectionFrame = Int.MIN_VALUE
