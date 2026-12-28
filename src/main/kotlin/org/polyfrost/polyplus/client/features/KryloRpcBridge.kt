@@ -41,6 +41,40 @@ object KryloRpcBridge {
         }
     }
 
+    private fun formatServerLabel(rawIp: String): String {
+        val host = rawIp.trim().substringBefore(':').trimEnd('.').lowercase()
+        if (host.isEmpty()) return ""
+        val known = mapOf(
+            "hypixel.net" to "Hypixel",
+            "donutsmp.net" to "DonutSMP",
+            "cubecraft.net" to "CubeCraft",
+            "wynncraft.com" to "Wynncraft",
+            "mccisland.net" to "MCC Island",
+            "hoplite.gg" to "Hoplite",
+            "2b2t.org" to "2b2t",
+            "mineplex.com" to "Mineplex",
+            "hivemc.com" to "The Hive",
+            "playhive.com" to "The Hive",
+            "gommehd.net" to "GommeHD",
+            "lunar.gg" to "Lunar Network",
+            "minemen.club" to "Minemen Club",
+            "pika-network.net" to "PikaNetwork",
+            "jartexnetwork.com" to "JartexNetwork",
+        )
+        for ((domain, display) in known) {
+            if (host == domain || host.endsWith(".$domain")) return display
+        }
+        if (host == "localhost" || host.matches(Regex("""^\d{1,3}(\.\d{1,3}){3}$"""))) {
+            return "a Server"
+        }
+        val parts = host.split('.')
+        return if (parts.size >= 2) {
+            parts.takeLast(2).joinToString(".")
+        } else {
+            host
+        }
+    }
+
     private fun resolveStatus(): String {
         val mc = Minecraft.getInstance()
         //? if > 1.8.9 {
@@ -48,14 +82,14 @@ object KryloRpcBridge {
         val data = mc.currentServer ?: return ""
         if (data.isRealm) return "Playing Minecraft Realms|"
         val ip = data.ip.trim()
-        val label = data.name.trim().ifEmpty { ip }
+        val label = formatServerLabel(ip)
         return if (label.isNotEmpty()) "Playing $label|$ip" else ""
         //?} else {
         /*if (mc.isIntegratedServerRunning) return "Playing Singleplayer|"
         if (mc.isConnectedToRealms) return "Playing Minecraft Realms|"
         val data = mc.currentServerEntry ?: return ""
         val ip = data.ip?.trim().orEmpty()
-        val label = data.name?.trim()?.takeIf { it.isNotEmpty() } ?: ip
+        val label = formatServerLabel(ip)
         return if (label.isNotEmpty()) "Playing $label|$ip" else ""
         *///?}
     }
